@@ -4,55 +4,200 @@
   <meta charset="UTF-8">
   <title>xyozzz</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
     body {
       font-family: system-ui, sans-serif;
-      max-width: 800px;
+      max-width: 1000px;
       margin: 40px auto;
       padding: 0 20px;
       line-height: 1.6;
+      background: #0f1220;
+      color: #eaeaf0;
+    }
+
+    /* Header */
+    .site-header {
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .main-title {
+      font-size: 3rem;
+      margin: 0;
+      color: #56b6c2;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #abb2bf;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .left-panel {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .emulator-box {
+      background: #1a1f3a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    canvas {
+      image-rendering: pixelated;
+      width: 512px;
+      height: 480px;
+      border-radius: 12px;
+      background: black;
+      display: block;
+    }
+
+    a {
+      color: #56b6c2;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    input[type="file"] {
+      margin-top: 10px;
     }
   </style>
 </head>
-<body>
-  <h1>xyozzz</h1>
-  <p>hosted on GitHub Pages.</p>
 
-
-<head>
-  <meta charset="UTF-8">
-  <title>NES Emulator Demo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-</head>
 <body>
 
-<div class="container">
-  <div class="left-panel">
-    <h1>NES Emulator</h1>
-    <p>
-      This is a simple NES emulator demo, built using the <a href="https://github.com/bfirsh/jsnes">jsnes</a> library.
+  <!-- Header -->
+  <header class="site-header">
+    <h1 class="main-title">xyozzz</h1>
+    <p class="subtitle">Callum Curley</p>
+  </header>
 
-    <h3>Controls</h3>
-    <ul>
-      <li>W A S D — D-Pad</li>
-      <li>Space — A</li>
-      <li>Shift — B</li>
-      <li>Enter — Start</li>
-      <li>Backspace — Select</li>
-    </ul>
+  <!-- Main content -->
+  <div class="container">
 
-    <input type="file" id="romInput" accept=".nes">
+    <!-- Left panel -->
+    <div class="left-panel">
+      <h2>NES Emulator</h2>
+      <p>
+        This is a simple NES emulator demo, built using the 
+        <a href="https://github.com/bfirsh/jsnes">jsnes</a> library.
+      </p>
+
+      <h3>Controls</h3>
+      <ul>
+        <li>W A S D — D-Pad</li>
+        <li>Space — A</li>
+        <li>Shift — B</li>
+        <li>Enter — Start</li>
+        <li>Backspace — Select</li>
+      </ul>
+
+      <p>Upload your own ROM to play:</p>
+      <input type="file" id="romInput" accept=".nes">
+    </div>
+
+    <!-- Emulator box -->
+    <div class="emulator-box">
+      <canvas id="screen" width="256" height="240"></canvas>
+    </div>
+
   </div>
 
-  <div class="emulator-box">
-    <canvas id="screen" width="256" height="240"></canvas>
-  </div>
-</div>
+  <!-- JSNES library -->
+  <script src="https://unpkg.com/jsnes/dist/jsnes.min.js"></script>
 
-<!-- jsnes -->
-<script src="https://unpkg.com/jsnes/dist/jsnes.min.js"></script>
-<script src="emulator.js"></script>
+  <!-- Emulator JS -->
+  <script>
+    // Canvas setup
+    const canvas = document.getElementById("screen");
+    const ctx = canvas.getContext("2d");
+    const imageData = ctx.createImageData(256, 240);
+
+    // Audio
+    const audio = new jsnes.Audio();
+    audio.start();
+
+    // NES Emulator
+    const nes = new jsnes.NES({
+      onFrame(frameBuffer) {
+        for (let i = 0; i < frameBuffer.length; i++) {
+          const color = frameBuffer[i];
+          imageData.data[i * 4 + 0] = (color >> 16) & 0xff;
+          imageData.data[i * 4 + 1] = (color >> 8) & 0xff;
+          imageData.data[i * 4 + 2] = color & 0xff;
+          imageData.data[i * 4 + 3] = 0xff;
+        }
+        ctx.putImageData(imageData, 0, 0);
+      },
+      onAudioSample(l, r) {
+        audio.writeSample(l, r);
+      }
+    });
+
+    // Keyboard mapping
+    const keyMap = {
+      KeyW: jsnes.Controller.BUTTON_UP,
+      KeyS: jsnes.Controller.BUTTON_DOWN,
+      KeyA: jsnes.Controller.BUTTON_LEFT,
+      KeyD: jsnes.Controller.BUTTON_RIGHT,
+      Space: jsnes.Controller.BUTTON_A,
+      ShiftLeft: jsnes.Controller.BUTTON_B,
+      Enter: jsnes.Controller.BUTTON_START,
+      Backspace: jsnes.Controller.BUTTON_SELECT
+    };
+
+    document.addEventListener("keydown", e => {
+      if (keyMap[e.code] !== undefined) {
+        nes.buttonDown(1, keyMap[e.code]);
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("keyup", e => {
+      if (keyMap[e.code] !== undefined) {
+        nes.buttonUp(1, keyMap[e.code]);
+        e.preventDefault();
+      }
+    });
+
+    // ROM upload
+    document.getElementById("romInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const romData = new Uint8Array(reader.result);
+        nes.loadROM(romData);
+        console.log("User ROM loaded:", file.name);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    // Main loop
+    function run() {
+      function frame() {
+        nes.frame();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    run();
+  </script>
 
 </body>
 </html>

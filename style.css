@@ -29,3 +29,20 @@ canvas {
   border-radius: 12px;
   background: black;
 }
+
+.site-header {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.main-title {
+  font-size: 3rem;        /* big text */
+  margin: 0;
+  color: #56b6c2;         /* bright blue */
+}
+
+.subtitle {
+  font-size: 1.2rem;      /* smaller text */
+  margin: 0;
+  color: #abb2bf;         /* lighter gray for contrast */
+}
