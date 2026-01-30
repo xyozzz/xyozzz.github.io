@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>xyozzz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>xyozzz</h1>
+  <p>hosted on GitHub Pages.</p>
+
+
+<head>
+  <meta charset="UTF-8">
+  <title>NES Emulator Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="left-panel">
+    <h1>NES Emulator</h1>
+    <p>
+      This is a simple NES emulator demo, built using the <a href="https://github.com/bfirsh/jsnes">jsnes</a> library.
+
+    <h3>Controls</h3>
+    <ul>
+      <li>W A S D — D-Pad</li>
+      <li>Space — A</li>
+      <li>Shift — B</li>
+      <li>Enter — Start</li>
+      <li>Backspace — Select</li>
+    </ul>
+
+    <input type="file" id="romInput" accept=".nes">
+  </div>
+
+  <div class="emulator-box">
+    <canvas id="screen" width="256" height="240"></canvas>
+  </div>
+</div>
+
+<!-- jsnes -->
+<script src="https://unpkg.com/jsnes/dist/jsnes.min.js"></script>
+<script src="emulator.js"></script>
+
+</body>
+</html>
