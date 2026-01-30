@@ -2,6 +2,10 @@ const canvas = document.getElementById("screen");
 const ctx = canvas.getContext("2d");
 const imageData = ctx.createImageData(256, 240);
 
+/* Audio */
+const audio = new jsnes.Audio();
+audio.start();
+
 const nes = new jsnes.NES({
   onFrame(frameBuffer) {
     for (let i = 0; i < frameBuffer.length; i++) {
@@ -18,9 +22,11 @@ const nes = new jsnes.NES({
   }
 });
 
-/* Audio */
-const audio = new jsnes.Audio();
-audio.start();
+fetch('xyozzz.nes')
+  .then(res => res.arrayBuffer())
+  .then(buf => nes.loadROM(new Uint8Array(buf)));
+
+
 
 /* Keyboard mapping */
 const keyMap = {
@@ -55,10 +61,11 @@ document.getElementById("romInput").addEventListener("change", e => {
 
   const reader = new FileReader();
   reader.onload = () => {
-    nes.loadROM(reader.result);
-    run();
+    const arrayBuffer = reader.result;
+    const romData = new Uint8Array(arrayBuffer);
+    nes.loadROM(romData);
   };
-  reader.readAsBinaryString(file);
+  reader.readAsArrayBuffer(file);
 });
 
 /* Main loop */
@@ -69,3 +76,5 @@ function run() {
   }
   requestAnimationFrame(frame);
 }
+
+run();
