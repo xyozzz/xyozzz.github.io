@@ -1,203 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>xyozzz</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      background: #0f1220;
-      color: #eaeaf0;
-    }
-
-    /* Header */
-    .site-header {
-      text-align: left;
-      margin-bottom: 30px;
-    }
-
-    .main-title {
-      font-size: 3rem;
-      margin: 0;
-      color: #56b6c2;
-    }
-
-    .subtitle {
-      font-size: 1.2rem;
-      margin: 0;
-      color: #abb2bf;
-    }
-
-    /* Layout */
-    .container {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-    }
-
-    .left-panel {
-      flex: 1;
-      min-width: 250px;
-    }
-
-    .emulator-box {
-      background: #1a1f3a;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-      flex-shrink: 0;
-    }
-
-    canvas {
-      image-rendering: pixelated;
-      width: 512px;
-      height: 480px;
-      border-radius: 12px;
-      background: black;
-      display: block;
-    }
-
-    a {
-      color: #56b6c2;
-    }
-
-    h2 {
-      margin-top: 0;
-    }
-
-    input[type="file"] {
-      margin-top: 10px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callum Curley portfolio</title>
+<meta name="description" content="Portfolio of Callum Curley (xyozzz), a software engineer based in Kent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Caslon+Display&family=IBM+Plex+Mono&display=swap">
+<style>
+/* Layout: slim drop-down header, dark-to-beige opening with name and brown note, one large project, plain footer */
+:root{color-scheme:light;--ink:#2a0a10;--paper:#f3e6d5;--wine:#800020;--rose:#d45060;--white:#fff9f2;
+--display:"Libre Caslon Display",Georgia,serif;--body:"EB Garamond",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--ink);font:20px/1.55 var(--body)}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <h1 class="main-title">xyozzz</h1>
-    <p class="subtitle">Callum Curley</p>
-  </header>
-
-  <!-- Main content -->
-  <div class="container">
-
-    <!-- Left panel -->
-    <div class="left-panel">
-      <h2>NES Emulator</h2>
-      <p>
-        This is a simple NES emulator demo, built using the 
-        <a href="https://github.com/bfirsh/jsnes">jsnes</a> library.
-      </p>
-
-      <h3>Controls</h3>
-      <ul>
-        <li>W A S D — D-Pad</li>
-        <li>Space — A</li>
-        <li>Shift — B</li>
-        <li>Enter — Start</li>
-        <li>Backspace — Select</li>
-      </ul>
-
-      <p>Upload your own ROM to play:</p>
-      <input type="file" id="romInput" accept=".nes">
-    </div>
-
-    <!-- Emulator box -->
-    <div class="emulator-box">
-      <canvas id="screen" width="256" height="240"></canvas>
-    </div>
-
+<style>
+header{position:fixed;inset:0 0 auto;z-index:2;background:var(--paper);border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:42px;transition:height .18s ease}
+header:hover .wrap,header:focus-within .wrap{height:62px}
+header a{text-decoration:none}
+.name{font:24px var(--display)}
+nav{display:flex;gap:22px;font:13px var(--mono)}
+nav a:hover{text-decoration:underline}
+</style>
+<header>
+  <div class="wrap">
+    <a class="name" href="#top">xyozzz</a>
+    <nav><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
   </div>
+</header>
 
-  <!-- JSNES library -->
-  <script src="https://unpkg.com/jsnes/dist/jsnes.min.js"></script>
+<style>
+.hero{background:linear-gradient(180deg,var(--wine) 0,var(--wine) calc(100% - 250px),#ae5c68 calc(100% - 90px),var(--paper) 100%);padding:150px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:end}
+h1{font:400 clamp(72px,13vw,170px)/.9 var(--display);color:var(--white)}
+.note{background:var(--rose);color:var(--white);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:26px 28px;font-size:24px;line-height:1.4}
+@media (max-width:760px){.hero{padding:110px 0 60px}.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Callum<br>Curley</h1>
+    <p class="note">Software engineer based in Kent. Hardware was my first interest. From a young age I experimented with homebrew and console modding, which led me to software. I learned C++ while developing Unreal Engine projects, and picked up Python, HTML and CSS through my education.</p>
+  </div>
+</section>
 
-  <!-- Emulator JS -->
-  <script>
-    // Canvas setup
-    const canvas = document.getElementById("screen");
-    const ctx = canvas.getContext("2d");
-    const imageData = ctx.createImageData(256, 240);
+<style>
+#projects{padding-top:40px;padding-bottom:90px}
+h2{font:400 56px/1.1 var(--display);border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:28px}
+article{background:var(--white);display:grid;grid-template-columns:1fr 1.15fr;border:3px solid var(--ink)}
+.cover{background:var(--rose);color:var(--white);min-height:300px;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ink);font:28px var(--mono);padding:20px}
+.info{padding:28px}
+.num{font:14px var(--mono)}
+h3{font:400 52px/1.1 var(--display);margin:4px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 24px;font:13px var(--mono)}
+.tags li{border:2px solid var(--ink);background:var(--paper);padding:3px 10px}
+.go{display:inline-block;border:3px solid var(--ink);padding:8px 18px;text-decoration:none;font-weight:600}
+.go:hover{background:var(--ink);color:var(--white)}
+@media (max-width:760px){article{grid-template-columns:1fr}.cover{min-height:200px;border-right:0;border-bottom:3px solid var(--ink)}}
+</style>
+<main class="wrap" id="projects">
+  <h2>Projects</h2>
+  <article>
+    <div class="cover">dsi-stream</div>
+    <div class="info">
+      <p class="num">01</p>
+      <h3>dsi-stream</h3>
+      <p>A Nintendo DSi homebrew app that streams games from a Linux PC over Wi-Fi at up to 60 fps. The DSi doubles as an Xbox controller and mouse.</p>
+      <ul class="tags"><li>C</li><li>Python</li><li>DSi homebrew</li></ul>
+      <a class="go" href="https://github.com/xyozzz/dsi-stream">View on GitHub</a>
+    </div>
+  </article>
+</main>
 
-    // Audio
-    const audio = new jsnes.Audio();
-    audio.start();
-
-    // NES Emulator
-    const nes = new jsnes.NES({
-      onFrame(frameBuffer) {
-        for (let i = 0; i < frameBuffer.length; i++) {
-          const color = frameBuffer[i];
-          imageData.data[i * 4 + 0] = (color >> 16) & 0xff;
-          imageData.data[i * 4 + 1] = (color >> 8) & 0xff;
-          imageData.data[i * 4 + 2] = color & 0xff;
-          imageData.data[i * 4 + 3] = 0xff;
-        }
-        ctx.putImageData(imageData, 0, 0);
-      },
-      onAudioSample(l, r) {
-        audio.writeSample(l, r);
-      }
-    });
-
-    // Keyboard mapping
-    const keyMap = {
-      KeyW: jsnes.Controller.BUTTON_UP,
-      KeyS: jsnes.Controller.BUTTON_DOWN,
-      KeyA: jsnes.Controller.BUTTON_LEFT,
-      KeyD: jsnes.Controller.BUTTON_RIGHT,
-      Space: jsnes.Controller.BUTTON_A,
-      ShiftLeft: jsnes.Controller.BUTTON_B,
-      Enter: jsnes.Controller.BUTTON_START,
-      Backspace: jsnes.Controller.BUTTON_SELECT
-    };
-
-    document.addEventListener("keydown", e => {
-      if (keyMap[e.code] !== undefined) {
-        nes.buttonDown(1, keyMap[e.code]);
-        e.preventDefault();
-      }
-    });
-
-    document.addEventListener("keyup", e => {
-      if (keyMap[e.code] !== undefined) {
-        nes.buttonUp(1, keyMap[e.code]);
-        e.preventDefault();
-      }
-    });
-
-    // ROM upload
-    document.getElementById("romInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const romData = new Uint8Array(reader.result);
-        nes.loadROM(romData);
-        console.log("User ROM loaded:", file.name);
-      };
-      reader.readAsArrayBuffer(file);
-    });
-
-    // Main loop
-    function run() {
-      function frame() {
-        nes.frame();
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    run();
-  </script>
-
+<style>
+footer{background:var(--wine);color:var(--white);padding:48px 0;font-size:22px}
+footer p{overflow-wrap:anywhere}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+</style>
+<footer id="contact">
+  <div class="wrap">
+    <p>GitHub: <a href="https://github.com/xyozzz">xyozzz</a></p>
+    <p>Email: <a href="mailto:callumcurley172@gmail.com">callumcurley172@gmail.com</a></p>
+  </div>
+</footer>
 </body>
 </html>
