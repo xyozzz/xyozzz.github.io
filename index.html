@@ -55,7 +55,8 @@ h1{font:400 clamp(72px,13vw,170px)/.9 var(--display);color:var(--white)}
 #projects{padding-top:40px;padding-bottom:90px}
 h2{font:400 56px/1.1 var(--display);border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:28px}
 article{background:var(--white);display:grid;grid-template-columns:1fr 1.15fr;border:3px solid var(--ink)}
-.cover{background:var(--rose);color:var(--white);min-height:300px;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ink);font:28px var(--mono);padding:20px}
+.cover{background:#000;min-height:0;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ink)}
+.cover img{display:block;width:100%;height:auto}
 .info{padding:28px}
 .num{font:14px var(--mono)}
 h3{font:400 52px/1.1 var(--display);margin:4px 0 12px}
@@ -63,12 +64,12 @@ h3{font:400 52px/1.1 var(--display);margin:4px 0 12px}
 .tags li{border:2px solid var(--ink);background:var(--paper);padding:3px 10px}
 .go{display:inline-block;border:3px solid var(--ink);padding:8px 18px;text-decoration:none;font-weight:600}
 .go:hover{background:var(--ink);color:var(--white)}
-@media (max-width:760px){article{grid-template-columns:1fr}.cover{min-height:200px;border-right:0;border-bottom:3px solid var(--ink)}}
+@media (max-width:760px){article{grid-template-columns:1fr}.cover{border-right:0;border-bottom:3px solid var(--ink)}}
 </style>
 <main class="wrap" id="projects">
   <h2>Projects</h2>
   <article>
-    <div class="cover">dsi-stream</div>
+    <div class="cover"><img src="dsi-stream.jpg" width="1400" height="1276" alt="A Nintendo DSi running dsi-stream, with a game on the top screen and stream stats below"></div>
     <div class="info">
       <p class="num">01</p>
       <h3>dsi-stream</h3>
