@@ -54,6 +54,7 @@ h1{font:400 clamp(72px,13vw,170px)/.9 var(--display);color:var(--white)}
 <style>
 #projects{padding-top:40px;padding-bottom:90px}
 h2{font:400 56px/1.1 var(--display);border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:28px}
+article+article{margin-top:32px}
 article{background:var(--white);display:grid;grid-template-columns:1fr 1.15fr;border:3px solid var(--ink)}
 .cover{background:#000;min-height:0;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ink)}
 .cover img{display:block;width:100%;height:auto}
@@ -76,6 +77,16 @@ h3{font:400 52px/1.1 var(--display);margin:4px 0 12px}
       <p>A Nintendo DSi homebrew app that streams games from a Linux PC over Wi-Fi at up to 60 fps. The DSi doubles as an Xbox controller and mouse.</p>
       <ul class="tags"><li>C</li><li>Python</li><li>DSi homebrew</li></ul>
       <a class="go" href="https://github.com/xyozzz/dsi-stream">View on GitHub</a>
+    </div>
+  </article>
+  <article>
+    <div class="cover"><img src="dsi-music.jpg" width="1400" height="1050" alt="DSi Music playing a song on a Nintendo DSi"></div>
+    <div class="info">
+      <p class="num">02</p>
+      <h3>dsi-music</h3>
+      <p>A simple music player for a modded Nintendo DSi. It plays MP3 and WAV files from the SD card, shows cover art and keeps playing with the lid closed.</p>
+      <ul class="tags"><li>C</li><li>Python</li><li>DSi homebrew</li></ul>
+      <a class="go" href="https://github.com/xyozzz/dsi-music">View on GitHub</a>
     </div>
   </article>
 </main>
